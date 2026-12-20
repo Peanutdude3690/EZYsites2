@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="EZYsites creates clear, professional websites for Australian sole traders and small businesses.">
+  <meta name="theme-color" content="#102b3f">
+  <title>EZYsites — A better website, without the hassle</title>
+  <style>
+    :root {
+      --navy: #102b3f;
+      --blue: #176b87;
+      --mint: #b8f0dc;
+      --paper: #f7faf9;
+      --ink: #172b35;
+      --muted: #60727a;
+      --line: #dce7e5;
+      --white: #fff;
+      --radius: 18px;
+      --shadow: 0 18px 55px rgba(16,43,63,.10);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 16px/1.65 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+    .site-header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(247,250,249,.94);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(12px);
+    }
+    .nav { min-height: 74px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .logo { display: inline-flex; align-items: center; gap: 10px; color: var(--navy); font-size: 1.35rem; font-weight: 900; letter-spacing: -.06em; }
+    .logo-mark { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 11px; background: var(--mint); font-weight: 950; }
+    .nav-links { display: flex; align-items: center; gap: 27px; color: #4d626b; font-size: .92rem; font-weight: 700; }
+    .nav-links a:hover { color: var(--blue); }
+    .button {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      min-height: 48px; padding: 0 21px; border: 0; border-radius: 999px;
+      background: var(--blue); color: white; font-weight: 800; cursor: pointer;
+      transition: transform .18s ease, background .18s ease;
+    }
+    .button:hover { background: #10566e; transform: translateY(-2px); }
+    .button.secondary { color: var(--navy); background: white; border: 1px solid var(--line); }
+    .hero { padding: 92px 0 82px; background: radial-gradient(circle at 82% 20%, rgba(184,240,220,.65), transparent 27%), linear-gradient(135deg,#f7faf9,#eaf5f1); }
+    .hero-grid { display: grid; grid-template-columns: 1.08fr .92fr; align-items: center; gap: 58px; }
+    .eyebrow { color: var(--blue); font-size: .76rem; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; }
+    h1,h2,h3,p { margin-top: 0; }
+    h1 { max-width: 680px; margin: 15px 0 20px; color: var(--navy); font-size: clamp(3rem,6.5vw,5.4rem); line-height: .98; letter-spacing: -.075em; }
+    h1 span { color: var(--blue); }
+    .hero-copy { max-width: 570px; color: #526a73; font-size: 1.12rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 29px; }
+    .trust { display: flex; flex-wrap: wrap; gap: 17px; margin-top: 27px; color: #526a72; font-size: .86rem; font-weight: 700; }
+    .trust span::before { content: "✓"; color: #168365; margin-right: 7px; font-weight: 950; }
+    .visual { padding: 14px; border: 1px solid rgba(220,231,229,.8); border-radius: 25px; background: white; box-shadow: var(--shadow); transform: rotate(1deg); }
+    .visual-top { display: flex; gap: 6px; padding: 5px 5px 14px; }
+    .visual-top i { width: 8px; height: 8px; border-radius: 50%; background: #d6e1df; }
+    .sample { min-height: 350px; padding: 25px; border-radius: 16px; background: linear-gradient(145deg,#eaf6f2,#f8fbfa); }
+    .sample-nav { display: flex; justify-content: space-between; align-items: center; color: var(--navy); font-size: .72rem; font-weight: 900; }
+    .sample-tag { padding: 6px 10px; border-radius: 99px; background: var(--navy); color: white; font-size: .62rem; }
+    .sample h2 { max-width: 270px; margin: 53px 0 10px; color: var(--navy); font-size: 2.2rem; line-height: 1; letter-spacing: -.06em; }
+    .sample p { max-width: 260px; color: #637780; font-size: .82rem; }
+    .sample-button { display: inline-block; margin-top: 8px; padding: 9px 14px; border-radius: 99px; background: var(--blue); color: white; font-size: .72rem; font-weight: 800; }
+    .sample-blocks { display: flex; gap: 8px; margin-top: 29px; }
+    .sample-blocks span { flex: 1; height: 48px; border: 1px solid #d9e8e3; border-radius: 9px; background: rgba(255,255,255,.7); }
+    section { padding: 82px 0; }
+    .section-heading { max-width: 700px; margin: 0 auto 42px; text-align: center; }
+    .section-heading h2 { margin: 12px 0; color: var(--navy); font-size: clamp(2rem,4vw,3.1rem); line-height: 1.08; letter-spacing: -.06em; }
+    .section-heading p { margin: 0; color: var(--muted); font-size: 1.02rem; }
+    .cards { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
+    .card { padding: 27px; border: 1px solid var(--line); border-radius: var(--radius); background: white; }
+    .card-icon { display: grid; place-items: center; width: 43px; height: 43px; margin-bottom: 18px; border-radius: 13px; background: #e6f6f0; color: var(--blue); font-size: 1.2rem; font-weight: 900; }
+    .card h3 { margin-bottom: 8px; color: var(--navy); font-size: 1.12rem; }
+    .card p { margin: 0; color: var(--muted); font-size: .94rem; }
+    .soft { background: #edf5f3; }
+    .steps { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; counter-reset: step; }
+    .step { padding: 26px; border-radius: var(--radius); background: white; }
+    .step::before { counter-increment: step; content: "0" counter(step); display: block; margin-bottom: 18px; color: var(--blue); font-size: .82rem; font-weight: 900; letter-spacing: .12em; }
+    .step h3 { margin-bottom: 8px; color: var(--navy); }
+    .step p { margin: 0; color: var(--muted); font-size: .94rem; }
+    .pricing { display: grid; grid-template-columns: 1.05fr .95fr; gap: 20px; align-items: stretch; }
+    .price-main { padding: 36px; border-radius: 23px; background: var(--navy); color: white; box-shadow: var(--shadow); }
+    .price-main .eyebrow { color: var(--mint); }
+    .price { margin: 17px 0 4px; font-size: clamp(3.2rem,6vw,4.6rem); line-height: 1; font-weight: 950; letter-spacing: -.07em; }
+    .price small { color: #c0d1d7; font-size: .95rem; letter-spacing: 0; }
+    .monthly { color: #c0d1d7; }
+    .rule { height: 1px; margin: 24px 0; background: rgba(255,255,255,.18); }
+    .included { display: grid; gap: 11px; padding: 0; margin: 0; list-style: none; color: #e6f0f1; font-size: .94rem; }
+    .included li::before { content: "✓"; margin-right: 10px; color: var(--mint); font-weight: 900; }
+    .price-main .button { margin-top: 27px; color: var(--navy); background: var(--mint); }
+    .extras { padding: 35px; border: 1px solid var(--line); border-radius: 23px; background: white; }
+    .extras h3 { color: var(--navy); font-size: 1.4rem; }
+    .extra-line { display: flex; justify-content: space-between; gap: 16px; padding: 15px 0; border-bottom: 1px solid var(--line); }
+    .extra-line strong { color: var(--navy); white-space: nowrap; }
+    .extras p { margin: 19px 0 0; color: var(--muted); font-size: .91rem; }
+    .banner { padding: 40px 0; background: #dff3eb; }
+    .banner-inner { display: flex; align-items: center; justify-content: space-between; gap: 25px; }
+    .banner h2 { margin: 0 0 6px; color: var(--navy); font-size: clamp(1.6rem,3vw,2.2rem); letter-spacing: -.04em; }
+    .banner p { margin: 0; color: #45636a; }
+    .faq { max-width: 790px; margin: 0 auto; }
+    details { padding: 18px 0; border-bottom: 1px solid var(--line); }
+    summary { color: var(--navy); font-weight: 850; cursor: pointer; }
+    details p { margin: 11px 0 0; color: var(--muted); }
+    .contact { background: linear-gradient(135deg,#102b3f,#174b60); color: white; }
+    .contact-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 52px; align-items: start; }
+    .contact .eyebrow { color: var(--mint); }
+    .contact h2 { margin: 12px 0; font-size: clamp(2.2rem,4vw,3.2rem); line-height: 1.05; letter-spacing: -.06em; }
+    .contact-copy { color: #c3d5db; }
+    .contact-note { margin-top: 24px; color: #d7e5e8; font-size: .93rem; }
+    form { padding: 28px; border-radius: 20px; background: white; color: var(--ink); }
+    .form-title { margin-bottom: 20px; }
+    .form-title h3 { margin: 0 0 5px; color: var(--navy); font-size: 1.35rem; }
+    .form-title p { margin: 0; color: var(--muted); font-size: .9rem; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .field { margin-bottom: 14px; }
+    .full { grid-column: 1 / -1; }
+    label { display: block; margin-bottom: 6px; color: #304954; font-size: .82rem; font-weight: 800; }
+    input, select, textarea { width: 100%; padding: 12px 13px; border: 1px solid #d8e3e1; border-radius: 9px; background: #fbfdfc; color: var(--ink); font: inherit; }
+    input:focus, select:focus, textarea:focus { outline: 2px solid rgba(23,107,135,.2); border-color: var(--blue); }
+    textarea { min-height: 115px; resize: vertical; }
+    .submit { width: 100%; min-height: 52px; font-size: 1rem; }
+    .fine-print { margin: 12px 0 0; color: #71838a; text-align: center; font-size: .75rem; }
+    footer { padding: 25px 0; background: #0b2030; color: #aebfc6; font-size: .82rem; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+    footer .logo { color: white; font-size: 1.1rem; }
+    @media (max-width: 820px) {
+      .nav-links { display: none; }
+      .hero { padding: 65px 0; }
+      .hero-grid, .pricing, .contact-grid { grid-template-columns: 1fr; }
+      .hero-grid { gap: 38px; }
+      .visual { max-width: 560px; width: 100%; margin: 0 auto; }
+      .cards, .steps { grid-template-columns: 1fr; }
+      .contact-grid { gap: 30px; }
+      section { padding: 65px 0; }
+    }
+    @media (max-width: 540px) {
+      .container { width: min(100% - 30px,1120px); }
+      .nav { min-height: 66px; }
+      .nav > .button { min-height: 42px; padding: 0 15px; font-size: .85rem; }
+      .hero-actions .button { width: 100%; }
+      .sample { min-height: 320px; }
+      .form-grid { grid-template-columns: 1fr; }
+      form, .price-main, .extras { padding: 22px; }
+      .banner-inner, .footer-inner { align-items: flex-start; flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="logo" href="#top" aria-label="EZYsites home"><span class="logo-mark">E</span> EZYsites</a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#services">What you get</a>
+        <a href="#process">How it works</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQs</a>
+      </nav>
+      <a class="button" href="#contact">Get started <span aria-hidden="true">→</span></a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Straightforward websites for small business</div>
+          <h1>Look professional online. <span>Keep it simple.</span></h1>
+          <p class="hero-copy">A good website helps customers understand what you do and how to contact you. EZYsites builds clean, practical websites for Australian sole traders and small businesses — without the technical headache.</p>
+          <div class="hero-actions">
+            <a class="button" href="#contact">Tell us about your business →</a>
+            <a class="button secondary" href="#pricing">View pricing</a>
+          </div>
+          <div class="trust">
+            <span>Clear, upfront pricing</span>
+            <span>Mobile-friendly design</span>
+            <span>Help with the technical bits</span>
+          </div>
+        </div>
+        <div class="visual" aria-label="Example business website design">
+          <div class="visual-top"><i></i><i></i><i></i></div>
+          <div class="sample">
+            <div class="sample-nav"><span>YOUR BUSINESS</span><span class="sample-tag">GET IN TOUCH</span></div>
+            <h2>Make a great first impression.</h2>
+            <p>Show people what you do, how you can help and how to get in touch.</p>
+            <span class="sample-button">Contact us →</span>
+            <div class="sample-blocks"><span></span><span></span><span></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">The essentials, taken care of</div>
+          <h2>Everything your business needs to get started online.</h2>
+          <p>No complicated jargon or unnecessary extras. Just a useful website and help getting the basics in place.</p>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <div class="card-icon">↗</div>
+            <h3>A professional website</h3>
+            <p>A clear online home that introduces your business, explains your services and helps customers take the next step.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">✉</div>
+            <h3>Customer enquiries</h3>
+            <p>A contact form that lets potential customers send an enquiry to your nominated email inbox.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">G</div>
+            <h3>Google setup assistance</h3>
+            <p>Help getting started with a Google account and everyday tools such as Gmail, Docs and Drive.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="soft" id="process">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">A simple process</div>
+          <h2>Three steps. No tech experience required.</h2>
+          <p>You don't need a finished plan. Start with a conversation about your business and what customers need to know.</p>
+        </div>
+        <div class="steps">
+          <article class="step">
+            <h3>Tell us about your business</h3>
+            <p>Send a quick enquiry and tell us what you do, who you help and what you want your website to achieve.</p>
+          </article>
+          <article class="step">
+            <h3>Review your website</h3>
+            <p>We build the website and send you a preview. You can check the content and appearance before launch.</p>
+          </article>
+          <article class="step">
+            <h3>Get online</h3>
+            <p>Once you've approved the website and the agreed setup is complete, it can go live for customers to visit.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">Straightforward pricing</div>
+          <h2>Know what it costs from the start.</h2>
+          <p>One standard package, with any extra work discussed before it begins.</p>
+        </div>
+        <div class="pricing">
+          <div class="price-main">
+            <div class="eyebrow">Website build</div>
+            <div class="price">$990 <small>AUD · once-off</small></div>
+            <div class="monthly">Then $80 AUD per month for hosting and ongoing care.</div>
+            <div class="rule"></div>
+            <ul class="included">
+              <li>Professionally built business website</li>
+              <li>Mobile-friendly layout</li>
+              <li>Website enquiry form</li>
+              <li>Google account and Docs/Drive setup assistance</li>
+              <li>One included change or makeover</li>
+              <li>Hosting and ongoing website care</li>
+            </ul>
+            <a class="button" href="#contact">Ask about getting started →</a>
+          </div>
+          <div class="extras">
+            <div class="eyebrow">Changes and extras</div>
+            <h3>Support when you need an update.</h3>
+            <div class="extra-line"><span>First agreed change or makeover</span><strong>Free</strong></div>
+            <div class="extra-line"><span>Each additional change or makeover</span><strong>$100 AUD</strong></div>
+            <p>The included change covers one agreed update or makeover after launch. Larger rebuilds, extra pages, special features, domain purchases and paid third-party services may cost extra. Any additional costs will be discussed before you agree.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="banner">
+      <div class="container banner-inner">
+        <div>
+          <h2>Not sure what your website needs?</h2>
+          <p>Tell us what your business does. We can work out a sensible starting point together.</p>
+        </div>
+        <a class="button" href="#contact">Start a conversation →</a>
+      </div>
+    </section>
+
+    <section class="soft" id="faq">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">Good to know</div>
+          <h2>Frequently asked questions.</h2>
+        </div>
+        <div class="faq">
+          <details><summary>Do I need to know anything about websites?</summary><p>No. Tell us about your business and what you want customers to know. We'll guide you through the information needed and explain the process in everyday language.</p></details>
+          <details><summary>How do enquiries reach me?</summary><p>Your website can include a contact form that forwards submissions to the email inbox you nominate. We'll test it before launch.</p></details>
+          <details><summary>What does the $80 monthly fee cover?</summary><p>The monthly fee covers website hosting and ongoing care. Domain registration, paid third-party tools and work outside the agreed service may cost extra. We'll discuss those costs with you first.</p></details>
+          <details><summary>What does the free change cover?</summary><p>It covers one agreed change or makeover after launch. It isn't unlimited redesign work or a full rebuild.</p></details>
+          <details><summary>Can I request more changes?</summary><p>Yes. Additional agreed changes or makeovers are $100 AUD each. Larger projects, extra pages or new features may need a separate quote.</p></details>
+          <details><summary>Will my website automatically appear on Google?</summary><p>We can help with basic Google Search Console setup and an indexing request. Google controls when and whether a page appears in search results, so rankings and timing cannot be guaranteed.</p></details>
+          <details><summary>Will I see the website before it goes live?</summary><p>Yes. You'll be able to review the website and provide feedback before launch.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container contact-grid">
+        <div>
+          <div class="eyebrow">Let's get your business online</div>
+          <h2>Tell us a little about your business.</h2>
+          <p class="contact-copy">A few details are enough to start. Send an enquiry and EZYsites can get back to you to discuss what you need.</p>
+          <p class="contact-note">No pressure and no technical jargon. Just a straightforward conversation about your business website.</p>
+        </div>
+        <form action="https://api.web3forms.com/submit" method="POST">
+          <div class="form-title">
+            <h3>Send an enquiry</h3>
+            <p>Fill in the details below. Fields marked * are required.</p>
+          </div>
+          <input type="hidden" name="access_key" value="6a72ace3-ce4f-42f6-b2bd-a5c6191a6240">
+          <input type="hidden" name="subject" value="New website enquiry — EZYsites">
+          <input type="hidden" name="from_name" value="EZYsites website enquiry">
+          <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+          <div class="form-grid">
+            <div class="field">
+              <label for="name">Your name *</label>
+              <input id="name" name="name" type="text" autocomplete="name" required placeholder="Your name">
+            </div>
+            <div class="field">
+              <label for="business">Business name *</label>
+              <input id="business" name="business_name" type="text" required placeholder="Your business">
+            </div>
+            <div class="field">
+              <label for="email">Email address *</label>
+              <input id="email" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
+            </div>
+            <div class="field">
+              <label for="phone">Phone number</label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="Optional">
+            </div>
+            <div class="field full">
+              <label for="type">What kind of business do you run?</label>
+              <select id="type" name="business_type">
+                <option value="">Choose one (optional)</option>
+                <option>Healthcare / allied health</option>
+                <option>Tradie / home services</option>
+                <option>Professional services</option>
+                <option>Retail / hospitality</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="message">What would you like your website to do?</label>
+              <textarea id="message" name="message" placeholder="Tell us a little about what your business needs."></textarea>
+            </div>
+            <div class="field full">
+              <button class="button submit" type="submit">Send my enquiry →</button>
+              <p class="fine-print">Your details will be used to respond to your enquiry. Please don't include confidential or sensitive information.</p>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <a class="logo" href="#top"><span class="logo-mark">E</span> EZYsites</a>
+      <span>Simple websites for Australian small businesses.</span>
+      <span>© 2026 EZYsites</span>
+    </div>
+  </footer>
+</body>
+</html>
